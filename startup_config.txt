@@ -1,0 +1,3 @@
+-high -tickrate 128 -refresh 75 -fullscreen +cl_forcepreload 1 +fps max 0 -nojoy -novid -tickrate 128 -d3d9ex -language tryhard
+
+ -steam -silent -novid -high -maxdownloadfilesizemb 500 +cl_forcepreload 1

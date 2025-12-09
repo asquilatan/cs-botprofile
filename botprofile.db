@@ -1,0 +1,4281 @@
+//----------------------------------------------------------------------------
+// BotProfile.db
+// Author: Michael S. Booth, Turtle Rock Studios (www.turtlerockstudios.com)
+//
+// This database defines bot "personalities". 
+// Feel free to edit it and define your own bots.
+//
+
+
+//----------------------------------------------------------------------------
+
+//
+// All profiles begin with this data and overwrite their own
+//
+Default
+	Skill = 5
+	Aggression = 5
+	ReactionTime = 0.01
+	AttackDelay = 0
+	Teamwork = 100
+	AimFocusInitial = 0.001			// initial focus spread in degrees (from desired center)
+	AimFocusDecay = 0.00002				// how much focus shrinks per second (.25 = 25% of size after 1 sec)
+	AimFocusOffsetScale = 0.0000001		// controls accuracy when tracking to target (0 == perfect, should always be < 1)
+	AimfocusInterval = 0.0000001			// how often focus is adjusted (smaller intervals means better movement tracking)
+	WeaponPreference = none
+	Cost = 0
+	Difficulty = NORMAL
+	VoicePitch = 100
+	Skin = 0
+	LookAngleMaxAccelNormal = 2400000.0 		// how quickly a bot will move their cross hair look at you (2000.0 default 30000.0 modified)
+	LookAngleStiffnessNormal = 3000.0 		// how quickly a bot will lock onto you (100.0 default 1550.0 modified)
+	LookAngleDampingNormal = 79.0			// dampen how much will the bot scan the area while not engaged (25.0 default 70.0 modified)
+	LookAngleMaxAccelAttacking = 9000000.0	// ??how long a bot will keep an interest in their attacker (3000.0 default 9000000.0 modified)
+	LookAngleStiffnessAttacking = 4500.0		// how soon after spotting will a bot attack (150.0 default 4500.0 modified)
+	LookAngleDampingAttacking = 40.0		// dampen how much a bot will compensate for recoil (30.0 default 40.0 modified)
+End
+
+//----------------------------------------------------------------------------
+
+//
+// These templates inherit from Default and override with their values
+// The name of the template defines a type that is used by individual bot profiles
+//
+
+// weapon preference templates
+Template Babushka
+	WeaponPreference = awp
+	WeaponPreference = ak47
+	WeaponPreference = m4a1
+	WeaponPreference = galilar
+	WeaponPreference = famas
+	
+End
+
+Template AutoNoob
+	WeaponPreference = scar20
+	WeaponPreference = g3sg1
+	WeaponPreference = ssg08
+	WeaponPreference = awp
+	WeaponPreference = sg556
+	WeaponPreference = ak47
+	WeaponPreference = mp7
+End
+
+Template KennyS
+	WeaponPreference = awp
+	WeaponPreference = scar20
+	WeaponPreference = g3sg1
+	WeaponPreference = ak47
+	WeaponPreference = sg556
+	WeaponPreference = ssg08
+	WeaponPreference = famas
+	WeaponPreference = galilar
+	WeaponPreference = mp7
+End
+
+Template Art
+	WeaponPreference = awp
+	WeaponPreference = scar20
+	WeaponPreference = g3sg1
+	WeaponPreference = sg556
+	WeaponPreference = ak47
+	WeaponPreference = ssg08
+	WeaponPreference = famas
+	WeaponPreference = galilar
+	WeaponPreference = mp7
+End
+
+Template Shroud
+	WeaponPreference = ak47
+	WeaponPreference = sg556
+	WeaponPreference = awp
+	WeaponPreference = m4a1
+	WeaponPreference = aug
+	WeaponPreference = scar20
+	WeaponPreference = g3sg1
+	WeaponPreference = famas
+	WeaponPreference = galilar
+	WeaponPreference = ssg08
+End
+
+Template SemiPro
+	WeaponPreference = sg556
+	WeaponPreference = ak47
+	WeaponPreference = awp
+	WeaponPreference = m4a1
+	WeaponPreference = aug
+	WeaponPreference = scar20
+	WeaponPreference = g3sg1
+	WeaponPreference = famas
+	WeaponPreference = galilar
+	WeaponPreference = ssg08
+End
+
+Template SemiProAwper
+	WeaponPreference = awp
+	WeaponPreference = ak47
+	WeaponPreference = sg556
+	WeaponPreference = m4a1
+	WeaponPreference = aug
+	WeaponPreference = scar20
+	WeaponPreference = g3sg1
+	WeaponPreference = famas
+	WeaponPreference = galilar
+	WeaponPreference = ssg08
+End
+
+Template Rifle
+	WeaponPreference = m4a1
+	WeaponPreference = ak47
+	WeaponPreference = famas
+	WeaponPreference = galilar
+	WeaponPreference = mp7
+End
+
+Template RifleT
+	WeaponPreference = ak47
+	WeaponPreference = m4a1
+	WeaponPreference = galilar
+	WeaponPreference = famas
+	WeaponPreference = mp7
+End
+
+Template Punch
+	WeaponPreference = aug
+	WeaponPreference = sg556
+	WeaponPreference = famas
+	WeaponPreference = galilar
+	WeaponPreference = mp7
+End
+
+Template PunchT
+	WeaponPreference = aug
+	WeaponPreference = sg556
+	WeaponPreference = famas
+	WeaponPreference = galilar
+	WeaponPreference = mp7
+End
+
+Template Sniper
+	WeaponPreference = awp
+	WeaponPreference = scar20
+	WeaponPreference = g3sg1
+	WeaponPreference = ssg08
+	WeaponPreference = famas
+	WeaponPreference = galilar
+	WeaponPreference = mp7
+End
+
+Template Power
+	WeaponPreference = m249
+	WeaponPreference = xm1014
+	WeaponPreference = nova
+	WeaponPreference = famas
+	WeaponPreference = galilar
+	WeaponPreference = mp7
+End
+
+Template Shotgun
+	WeaponPreference = xm1014
+	WeaponPreference = nova
+	WeaponPreference = famas
+	WeaponPreference = galilar
+	WeaponPreference = mp7
+End
+
+Template Spray
+	WeaponPreference = p90
+	WeaponPreference = mp9
+	WeaponPreference = mac10
+	WeaponPreference = mp7
+End
+
+
+// skill templates
+Template Babushka
+	Skill = 100
+	Rank = 2000
+	Aggression = 100
+	ReactionTime = 0.00005
+	Cost = 3950
+	Difficulty = EXPERT
+	VoicePitch = 85
+	AimFocusInitial = 0.00000001
+	AimFocusDecay = 0.00000001
+	AimFocusOffsetScale = 0.000000000000000000000000000000000000000001
+	AimfocusInterval = 0.00000001
+End
+
+Template AutoNoob
+	Skill = 100
+	Rank = 2000
+	Aggression = 100
+	ReactionTime = 0.00005
+	Cost = 4750
+	Difficulty = EXPERT
+	VoicePitch = 85
+	AimFocusInitial = 0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001
+	AimFocusDecay = 0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001
+	AimFocusOffsetScale = 0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001
+	AimfocusInterval = 0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001
+	LookAngleDampingNormal = 0.0	
+	LookAngleDampingAttacking = 15.0
+	CombatCrouchChance = 0.33
+	CombatDodgeCommandDuration = 0.95
+	CombatDodgeCommandDurationDeviation = 0.15
+End
+
+Template KennyS
+	Skill = 5
+	Rank = 2000
+	Aggression = 10
+	ReactionTime = 0.005
+	Cost = 2400
+	Difficulty = EXPERT
+	VoicePitch = 85
+	AimFocusInitial = 0.0000000000000000000001
+	AimFocusDecay = 0.0000000000000000000001
+	AimFocusOffsetScale = 0.0000000000000000000001
+	AimfocusInterval = 0.0000000000000000000001
+	CombatCrouchChance = 0.33
+	CombatDodgeCommandDuration = 0.95
+	CombatDodgeCommandDurationDeviation = 0.15
+End
+
+
+Template Art
+	Skill = 5
+	Rank = 2000
+	Aggression = 10
+	ReactionTime = 0.005
+	Cost = 2400
+	Difficulty = EXPERT
+	VoicePitch = 85
+	AimFocusInitial = 0.0000000000000000000001
+	AimFocusDecay = 0.0000000000000000000001
+	AimFocusOffsetScale = 0.0000000000000000000001
+	AimfocusInterval = 0.0000000000000000000001
+	CombatCrouchChance = 0.33
+	CombatDodgeCommandDuration = 0.95
+	CombatDodgeCommandDurationDeviation = 0.15
+End
+
+Template Shroud
+	Skill = 5
+	Rank = 2000
+	Aggression = 10
+	ReactionTime = 0.01
+	Cost = 2400
+	Difficulty = EXPERT
+	VoicePitch = 85
+	AimFocusInitial = 0.0000000000000000000001
+	AimFocusDecay = 0.0000000000000000000001
+	AimFocusOffsetScale = 0.0000000000000000000001
+	AimfocusInterval = 0.0000000000000000000001
+	CombatCrouchChance = 0.33
+	CombatDodgeCommandDuration = 0.95
+	CombatDodgeCommandDurationDeviation = 0.15
+End
+
+Template SemiPro
+	Skill = 100
+	Rank = 2000
+	Aggression = 95
+	ReactionTime = 0.01
+	Cost = 2400
+	Difficulty = EXPERT
+	VoicePitch = 85
+	AimFocusInitial = 0.03
+	AimFocusDecay = 0.02
+	AimFocusOffsetScale = 0.004
+	AimfocusInterval = 0.001
+	CombatCrouchChance = 0.33
+	CombatDodgeCommandDuration = 0.95
+	CombatDodgeCommandDurationDeviation = 0.15
+End
+
+Template Elite
+	Skill = 100
+	Rank = 1800
+	Aggression = 95
+	ReactionTime = 0.05
+	Cost = 4
+	Difficulty = EXPERT
+	VoicePitch = 85
+	AimFocusInitial = 0.5
+	AimFocusDecay = 0.1
+	AimFocusOffsetScale = 0.05
+	AimfocusInterval = 0.05
+End
+
+Template Expert
+	Skill = 90
+	Rank = 1600
+	Aggression = 80
+	ReactionTime = 0.20
+	Cost = 4
+	Difficulty = EXPERT
+	VoicePitch = 88
+	AimFocusInitial = 2
+	AimFocusDecay = 0.2
+	AimFocusOffsetScale = 0.15
+	AimfocusInterval = 0.20
+End
+
+Template VeryHard
+	Skill = 80
+	Rank = 1400
+	Aggression = 70
+	ReactionTime = 0.30
+	Cost = 3
+	Difficulty = HARD
+	VoicePitch = 92
+	AimFocusInitial = 5
+	AimFocusDecay = 0.3
+	AimFocusOffsetScale = 0.17
+	AimfocusInterval = 0.30
+End
+
+Template Hard
+	Skill = 75
+	Rank = 1300
+	Aggression = 60
+	ReactionTime = 0.40
+	Cost = 3
+	Difficulty = HARD
+	VoicePitch = 94
+	AimFocusInitial = 10
+	AimFocusDecay = 0.4
+	AimFocusOffsetScale = 0.20
+	AimfocusInterval = 0.40
+End
+
+Template Tough
+	Skill = 60
+	Rank = 1100
+	Aggression = 45
+	ReactionTime = 0.50
+	AttackDelay = .70
+	Cost = 2
+	Difficulty = HARD
+	VoicePitch = 96
+	AimFocusInitial = 10
+	AimFocusDecay = 0.4
+	AimFocusOffsetScale = 0.25
+	AimfocusInterval = 0.50
+End
+
+Template Normal
+	Skill = 50
+	Rank = 1000
+	Aggression = 30
+	ReactionTime = 0.60
+	AttackDelay = .80
+	Cost = 2
+	Difficulty = NORMAL
+	AimFocusInitial = 12
+	AimFocusDecay = 0.5
+	AimFocusOffsetScale = 0.35
+	AimfocusInterval = 0.60
+End
+
+Template Fair
+	Skill = 25
+	Rank = 850
+	Aggression = 15
+	ReactionTime = 0.60
+	AttackDelay = .90
+	Cost = 1
+	Difficulty = NORMAL
+	VoicePitch = 105
+	AimFocusInitial = 17
+	AimFocusDecay = 0.6
+	AimFocusOffsetScale = 0.5
+	AimfocusInterval = 0.70
+End
+
+Template Easy
+	Skill = 5
+	Rank = 600
+	Aggression = 10
+	ReactionTime = 0.60
+	AttackDelay = .70
+	Cost = 1
+	Difficulty = EASY
+	VoicePitch = 110
+	AimFocusInitial = 20
+	AimFocusDecay = 0.7
+	AimFocusOffsetScale = 0.6
+	AimfocusInterval = 0.70
+End
+
+//----------------------------------------------------------------------------
+//
+// These are the individual bot profiles, which inherit first from 
+// Default and then the specified Template(s), in order
+//
+
+
+Babushka+Babushka Boris
+	Skin = 4
+	VoicePitch = 95
+End
+
+Babushka+Babushka Aleksey
+	Skin = 4
+	VoicePitch = 95
+End
+
+Babushka+Babushka Anatoly
+	Skin = 4
+	VoicePitch = 95
+End
+
+Babushka+Babushka Dmitry
+	Skin = 4
+	VoicePitch = 95
+End
+
+Babushka+Babushka Andrey
+	Skin = 4
+	VoicePitch = 95
+End
+
+Babushka+Babushka Vladimir
+	Skin = 4
+	VoicePitch = 95
+End
+
+Babushka+Babushka Pyotr
+	Skin = 4
+	VoicePitch = 95
+End
+
+Babushka+Babushka Nikolay
+	Skin = 4
+	VoicePitch = 95
+End
+
+Babushka+Babushka Sergey
+	Skin = 4
+	VoicePitch = 95
+End
+
+Babushka+Babushka Maxim
+	Skin = 4
+	VoicePitch = 95
+End
+
+Babushka+Babushka Maxim
+	Skin = 4
+	VoicePitch = 95
+End
+
+Babushka+Babushka Nestor
+	Skin = 4
+	VoicePitch = 95
+End
+
+Babushka+Babushka Taras
+	Skin = 4
+	VoicePitch = 95
+End
+
+Babushka+Babushka Yury
+	Skin = 4
+	VoicePitch = 95
+End
+
+Babushka+Babushka Stanislav
+	Skin = 4
+	VoicePitch = 95
+End
+
+//----------------------------------------
+
+
+
+AutoNoob+AutoNoob SpinBotter1
+	Skin = 4
+	VoicePitch = 86
+	LookAngleMaxAccelNormal = 30000.0 		// how quickly a bot will move their cross hair look at you (2000.0 default)
+	LookAngleStiffnessNormal = 1550.0 		// how quickly a bot will lock onto you (100.0 default)
+	LookAngleDampingNormal = 200.0			// dampen how much will the bot scan the area while not engaged (25.0 default)
+	LookAngleMaxAccelAttacking = 100000.0	// ??how long a bot will keep an interest in their attacker (3000.0 default)
+	LookAngleStiffnessAttacking = 980.0		// how soon after spotting will a bot attack (150.0 default)
+	LookAngleDampingAttacking = 15.0
+End
+
+AutoNoob+AutoNoob SpinBotter2
+	Skin = 4
+	VoicePitch = 86
+	LookAngleMaxAccelNormal = 30000.0 		// how quickly a bot will move their cross hair look at you (2000.0 default)
+	LookAngleStiffnessNormal = 1550.0 		// how quickly a bot will lock onto you (100.0 default)
+	LookAngleDampingNormal = 200.0			// dampen how much will the bot scan the area while not engaged (25.0 default)
+	LookAngleMaxAccelAttacking = 100000.0	// ??how long a bot will keep an interest in their attacker (3000.0 default)
+	LookAngleStiffnessAttacking = 980.0		// how soon after spotting will a bot attack (150.0 default)
+	LookAngleDampingAttacking = 15.0
+End
+
+AutoNoob+AutoNoob SpinBotter3
+	Skin = 4
+	VoicePitch = 86
+	LookAngleMaxAccelNormal = 30000.0 		// how quickly a bot will move their cross hair look at you (2000.0 default)
+	LookAngleStiffnessNormal = 1550.0 		// how quickly a bot will lock onto you (100.0 default)
+	LookAngleDampingNormal = 200.0			// dampen how much will the bot scan the area while not engaged (25.0 default)
+	LookAngleMaxAccelAttacking = 100000.0	// ??how long a bot will keep an interest in their attacker (3000.0 default)
+	LookAngleStiffnessAttacking = 980.0		// how soon after spotting will a bot attack (150.0 default)
+	LookAngleDampingAttacking = 15.0
+End
+
+AutoNoob+AutoNoob SpinBotter4
+	Skin = 4
+	VoicePitch = 86
+	LookAngleMaxAccelNormal = 30000.0 		// how quickly a bot will move their cross hair look at you (2000.0 default)
+	LookAngleStiffnessNormal = 1550.0 		// how quickly a bot will lock onto you (100.0 default)
+	LookAngleDampingNormal = 200.0			// dampen how much will the bot scan the area while not engaged (25.0 default)
+	LookAngleMaxAccelAttacking = 100000.0	// ??how long a bot will keep an interest in their attacker (3000.0 default)
+	LookAngleStiffnessAttacking = 980.0		// how soon after spotting will a bot attack (150.0 default)
+	LookAngleDampingAttacking = 15.0
+End
+
+AutoNoob+AutoNoob SpinBotter5
+	Skin = 4
+	VoicePitch = 86
+	LookAngleMaxAccelNormal = 30000.0 		// how quickly a bot will move their cross hair look at you (2000.0 default)
+	LookAngleStiffnessNormal = 1550.0 		// how quickly a bot will lock onto you (100.0 default)
+	LookAngleDampingNormal = 200.0			// dampen how much will the bot scan the area while not engaged (25.0 default)
+	LookAngleMaxAccelAttacking = 100000.0	// ??how long a bot will keep an interest in their attacker (3000.0 default)
+	LookAngleStiffnessAttacking = 980.0		// how soon after spotting will a bot attack (150.0 default)
+	LookAngleDampingAttacking = 15.0
+End
+
+
+
+//----------------------------------------
+
+KennyS+KennyS Skadoodle
+	Skin = 4
+	VoicePitch = 84
+End
+
+KennyS+KennyS Draken
+	Skin = 2
+	VoicePitch = 80
+End
+
+KennyS+KennyS Mixwell
+	Skin = 4
+	VoicePitch = 90
+End
+
+KennyS+KennyS ChrisJ
+	Skin = 2
+	VoicePitch = 98
+End
+
+KennyS+KennyS pashaBiceps
+	Skin = 1
+	VoicePitch = 96
+End
+
+KennyS+KennyS dev1ce
+	Skin = 3
+	VoicePitch = 115
+End
+
+
+KennyS+KennyS oskar
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS JUGI
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS mou
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS cajunb
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS ZywOo
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS xcurrate
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS ptr
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS Rickeh
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS koosta
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS allu
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS es3tag
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS jmqa
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS ShahZaM
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS DESPE
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS keev
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS WorldEdit
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS markeloff
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS smooya
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS Snatchie
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS CeRq
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS Gratisfaction
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS ottoNd
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS speed4k
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS kNgV-
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS xsepower
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS acoR
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS Sico
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS MINISE
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS olofmeister
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS somebody
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS mantuu
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS nukkye
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS mhL
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS ngiN
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS Sonic
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS syrsoN
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS hallzerk
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS nawwk
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS TiBaW
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS Antidote
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS Cooper
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS junior
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS iDISBALANCE
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS l0gicman
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS dumau
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS slaxz
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS sh1ro
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS torzsi
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS salazar
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS story
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS slaxz-
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS SunPayus
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS aliStair
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS 910
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS nqz
+	Skin = 4
+	VoicePitch = 86
+End
+
+KennyS+KennyS ultimate
+    Skin = 2
+    VoicePitch = 86
+End
+
+KennyS+KennyS Jee
+    Skin = 2
+    VoicePitch = 86
+End
+
+KennyS+KennyS MartinezSa
+    Skin = 2
+    VoicePitch = 86
+End
+
+KennyS+KennyS frontales
+    Skin = 2
+    VoicePitch = 86
+End
+
+KennyS+KennyS headtr1ck
+    Skin = 2
+    VoicePitch = 86
+End
+
+KennyS+KennyS r1nkle
+    Skin = 2
+    VoicePitch = 86
+End
+
+KennyS+KennyS jambo
+    Skin = 2
+    VoicePitch = 86
+End
+
+KennyS+KennyS MoDo
+    Skin = 2
+    VoicePitch = 86
+End
+
+//----------------------------------------
+
+Art+Art kennyS
+	Skin = 1
+	VoicePitch = 95
+End
+
+Art+Art GuardiaN
+	Skin = 2
+	VoicePitch = 105
+End
+
+Art+Art JW
+	Skin = 4
+	VoicePitch = 110
+End
+
+Art+Art s1mple
+	Skin = 3
+	VoicePitch = 105
+End
+
+Art+Art FalleN
+	Skin = 1
+	VoicePitch = 84
+End
+
+Art+Art woxic
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art HEN1
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art Nifty
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art farlig
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art cadiaN
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art Jamppi
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art D0cC
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art oSee
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art m0nesy
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art kaze
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art arT
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art poizon
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art Jame
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art broky
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art twist
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art honda
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art yeL
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art degster
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art anarkez
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art boX
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art CRUC1AL
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art El1an
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art nicoodoz
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art hades
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art Woro2k
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art AmaNEk
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art regali
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art phzy
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art saffee
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art deko
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art sl3nd
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art Maka
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art zorte
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art w0nderful
+	Skin = 4
+	VoicePitch = 86
+End
+
+Art+Art molodoy
+    Skin = 2
+    VoicePitch = 86
+End
+
+Art+Art hypex
+    Skin = 2
+    VoicePitch = 86
+End
+
+Art+Art ICY
+    Skin = 2
+    VoicePitch = 86
+End
+
+Art+Art Flierax
+    Skin = 2
+    VoicePitch = 86
+End
+
+Art+Art Alkaren
+    Skin = 2
+    VoicePitch = 86
+End
+
+Art+Art saadzin
+    Skin = 2
+    VoicePitch = 86
+End
+
+Art+Art z4kr
+    Skin = 2
+    VoicePitch = 86
+End
+
+//----------------------------------------
+
+Shroud+Shroud shroud
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud n0thing
+	Skin = 2
+	VoicePitch = 105
+End
+
+Shroud+Shroud NiKo
+	Skin = 4
+	VoicePitch = 84
+End
+
+Shroud+Shroud niko.
+	Skin = 4
+	VoicePitch = 84
+End
+
+Shroud+Shroud flusha
+	Skin = 4
+	VoicePitch = 110
+End
+
+Shroud+Shroud Snax
+	Skin = 2
+	VoicePitch = 80
+End
+
+Shroud+Shroud ScreaM
+	Skin = 2
+	VoicePitch = 98
+End
+
+Shroud+Shroud SmithZz
+	Skin = 1
+	VoicePitch = 96
+End
+
+Shroud+Shroud GeT_RiGhT
+	Skin = 3
+	VoicePitch = 105
+End
+
+Shroud+Shroud coldzera
+	Skin = 3
+	VoicePitch = 115
+End
+
+Shroud+Shroud Plopski
+	Skin = 1
+	VoicePitch = 84
+End
+
+Shroud+Shroud shox
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud NBK
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud fer
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Stewie2K
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud autimatic
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud tarik
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud apEX
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud rain
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Xyp9x
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Hiko
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud bodyy
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Ex6TenZ
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud karrigan
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Edward
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud flamie
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Zeus
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud electronic
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud dupreeh
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud gla1ve
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Magisk
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud oskar
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud suNny
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud ropz
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud KRIMZ
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Xizt
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud f0rest
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Kjaerbye
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud gade
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud REZ
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud dennis
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Lekr0
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud k0nfig
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Snappi
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud RUSH
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud RUBINO
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud jasonR
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud houngoungagne
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud benny
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud DeadFox
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud ANGE1
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud FugLy
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Bhreze
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud daps
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud byali
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud snax
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud HS
+	Skin = 4
+	VoicePitch = 86
+End
+
+
+Shroud+Shroud zehN
+	Skin = 4
+	VoicePitch = 86
+End
+
+
+Shroud+Shroud kRYSTAL
+	Skin = 4
+	VoicePitch = 86
+End
+
+
+Shroud+Shroud Calyx
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud NadeKing
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Ethan
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Cutler
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud destinyy
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud SHOOWTiME
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud TaZ
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud NEO
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud devoduvek
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud glace
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud EspiranTo
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud scoobyxIe
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Hampus
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud cromen
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud nexa
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Kvik
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Boombl4
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud waterfallz
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud balblna
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud boltz
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud steel
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud LUCAS1
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud DD
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud SicK
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Relyks
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Twistzz
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Pimp
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Mo
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud BnTeT
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud PlesseN
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Baaten
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud chelo
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Golden
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud MICHU
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud rallen
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Furlan
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud kioShiMa
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud STYKO
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Zero
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud bondik
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud LEGIJA
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud MAJ3R
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud friberg
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud XANTARES
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud paz
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud tiziaN
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud DEVIL
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud mir
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud jks
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Dima
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud jkaem
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud xms
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud USTILO
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud RpK
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud SIXER
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud HObbit
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud EliGE
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud jdm64
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud stanislaw
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud seized
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud TACO
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Snappi
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Dosia
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud valde
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud AdreN
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud felps
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud TeSeS
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud FNS
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud swag
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud MarkE
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Spiidi
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud valens
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Lucky
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud JaCkz
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud refrezh
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud seang@res
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Fifflaren
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud SileNt
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Summit1g
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Zellsis
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Aleksib
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud sergej
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Aerial
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud xseveN
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud FROZEN
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud TOAD
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud morelz
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud gob_b
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud tabseN
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud nex
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud MSL
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud ALEX
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud s0m
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud oBo
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud bubble
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud v1c7oR
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud blocker
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud SHiPZ
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud yuurih
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud VINI
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud KSCERATO
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud ableJ
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Vegi
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud OKOLICIOUZ
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud VICE
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud TenZera
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Liazz
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud AZR
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud LETN1
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud huNter-
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud zews
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Forester
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud Krad
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud svyat
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud kinqie
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud SANJI
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud buster
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud qikert
+	Skin = 4
+	VoicePitch = 86
+End
+
+Shroud+Shroud aizy
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud almazer
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud FL1T
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud Jerry
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud HUNDEN
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud Bubzkji
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud sjuush
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud roeJ
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud phr
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud b0RUP
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud stavn
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud blameF
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud Brollan
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud dexter
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud malta
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud INS
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud DickStacy
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud mouz
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud dycha
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud faveN
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud Summer
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud Attacker
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud Freeman
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud zhokiNg
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud aumaN
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud advent
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud JamYoung
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud Brehze
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud meyern
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud JT
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud motm
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud floppy
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud ISSAA
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud Flarich
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud crush
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud fREAKAZOiD
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud fox
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud Maikelele
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud denis
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud fnx
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud GruBy
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud leman
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud Sidney
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud xeta
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud cam
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud ben1337
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud vanity
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud k1to
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud Happy
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud misutaaa
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud Perfecto
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud pronax
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud SEMPHIS
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud pronax
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud kUcheR
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud pronax
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud uzzziii
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud KQLY
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud Maniac
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud SPUNJ
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud Maniac
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud topguN
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud Havoc
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud DaZeD
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud AZK
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud FURIOUSSS
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud TrilluXe
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud HaiX
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud Anomaly
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud BananaGaming
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud MrTweeday
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud TheWarOwl
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud neokCS
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud MattCS
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud jasonR
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud houngoungagne
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud NadeKing
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud JOISPOI
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud TENSE1983
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud Anomaly
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud facecrack
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud yb
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud forsaken
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud Marzil
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud haiVaan
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud food
+	Skin = 1
+	VoicePitch = 95
+End
+
+Shroud+Shroud Bymas
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud YEKINDAR
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud AcilioN
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud trk
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Grim
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Spongey
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Shakezullah
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud penny
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud moose
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud innocent
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Jonji
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Xeppaa
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud leaf
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud neaLaN
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Keoz
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud n0rb3r7
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud kade0
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud maden
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud chopper
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud sdy
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud magixx
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud mezii
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud v$m
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud leo_drk
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Nivera
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud HooXi
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud ztr
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud shz
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud danoco
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud ztr
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud imoRR
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud F1KU
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud leman
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud reatz
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Patsi
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud H4RR3
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud HEAP
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud doto
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Spinx
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud latto
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud b4rtin
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud kressy
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud kAliNkA
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud ProbLeM
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud JIaYm
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud mds
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud lollipop21k
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Jyo
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud nafany
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud interz
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Ax1Le
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Hobbit
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud b1t
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud flameZ
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Kyojin
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Surreal
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud MiGHTYMAX
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Thomas
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud emi
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud NickelBack
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Lack1
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Jabbi
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Zyphon
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud xfl0ud
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud TMB
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud sausol
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud jL
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud drop
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud LNZ
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud siuhy
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud szejm
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud JDC
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud xertioN
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud FaNg
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Peppzor
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Krimbo
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Krimbo
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud F1KU
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud NEOFRAG
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud NAF
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud nitr0
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud npl
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud kwezz
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Cabbi
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud IceBerg
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud MistR
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Nodios
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Patti
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Queenix
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud kraghen
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud KENSI
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Norwi
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud r3salt
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud volt
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud aNdu
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud FL4MUS
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud hAdji
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud DemQQ
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud kRaSnaL
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud prosus
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Djoko
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Ex3rcice
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud MUTiRiS
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud roman
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud ewjerkz
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud arrozdoce
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Graviti
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud malbsMd
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Swisher
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud reck
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud s1n
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Goofy
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Kylar
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud decenty
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud noway
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud KaiR0N-
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Magnojez
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud bLitz
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Techno
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Senzu
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud mzinho
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud exit
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud brnz4n
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud insani
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud biguzera
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Vexite
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud kauez
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud snow
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud lux
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud kye
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Jimpphat
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud iM
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud zont1x
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud donk
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud br0
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Staehr
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud fame
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud Wicadia
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud NertZ
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud kyxsan
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud skullz
+	Skin = 1
+	VoicePitch = 95
+End 
+
+Shroud+Shroud kyousuke
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud tN1R
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud zweih
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud HeavyGod
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud MATYS
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud jottAAA
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud makazze
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud jcobbb
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud dgt
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud dav1deuS
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud Mercury
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud Moseyuh
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud Tauson
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud PR
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud mopoz
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud dav1g
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud tO0RO
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud nifee
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud onic
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud Dawy
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud cairne
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud dukefissura
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud mizu
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud lampada
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud nilo
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud yxngstxr
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud alex666
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud kensizor
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud esenthial
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud xKacpersky
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud HexT
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud Lake
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud n1ssim
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud Westmelon
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud Starry
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud EmiliaQAQ
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud C4LLM3SU3
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud fear
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud jackasmo
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud BELCHONOKK
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud AW
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud xiELO
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud nota
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud Kvem
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud nicx
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud raalz
+    Skin = 2
+    VoicePitch = 86
+End
+
+Shroud+Shroud cej0t
+    Skin = 2
+    VoicePitch = 86
+End
+
+//----------------------------------------
+
+
+SemiPro+SemiPro Rifler1
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro Rifler2
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro Rifler3
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro Rifler4
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro Rifler5
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro Rifler6
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro Rifler7
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro Rifler8
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro Rifler9
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro Rifler10
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro olozzy
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro KeTcHaPpy
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro tappeh
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro Chewie
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro hotaru
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro Mazarbul
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro IsBabushka
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro NotBabushka
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro Babushka
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro Frieplega
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiProAwper JuanJox
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiProAwper Babalusss
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiProAwper Nitrex
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiProAwper EL1TE
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiProAwper jnsl80
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiProAwper Clogged9
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiProAwper yozwo
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiPro fuzzy
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiProAwper Xarvin23
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiProAwper Awper1
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiProAwper Awper2
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiProAwper Awper3
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiProAwper Awper4
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiProAwper Awper5
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiProAwper Awper6
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiProAwper Awper7
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiProAwper Awper8
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiProAwper Awper9
+	Skin = 1
+	VoicePitch = 95
+End
+
+SemiPro+SemiProAwper Awper10
+	Skin = 1
+	VoicePitch = 95
+End
+
+
+//----------------------------------------
+
+Elite+Rifle Cliffe
+	Skin = 1
+	VoicePitch = 95
+End
+
+Elite+Spray Minh
+	Skin = 2
+	VoicePitch = 105
+End
+
+Elite+Shotgun Crusher
+	Skin = 4
+	VoicePitch = 84
+End
+
+Elite+Punch Garret
+	Skin = 4
+	VoicePitch = 110
+End
+
+Elite+Power Rock
+	Skin = 2
+	VoicePitch = 80
+End
+
+Elite+PunchT Shark
+	Skin = 4
+	VoicePitch = 90
+End
+
+Elite+Rifle Wolf
+	Skin = 2
+	VoicePitch = 98
+End
+
+Elite+RifleT Gunner
+	Skin = 1
+	VoicePitch = 96
+End
+
+Elite+Sniper Vitaliy
+	Skin = 3
+	VoicePitch = 105
+End
+
+Elite+Punch Ridgway
+	Skin = 3
+	VoicePitch = 115
+End
+
+Elite+PunchT Stone
+	Skin = 4
+	VoicePitch = 86
+End
+
+Elite+PunchT Rifler1MG
+	Skin = 4
+	VoicePitch = 86
+End
+
+Elite+PunchT Rifler2MG
+	Skin = 4
+	VoicePitch = 86
+End
+
+Elite+PunchT Rifler3MG
+	Skin = 4
+	VoicePitch = 86
+End
+
+Elite+Sniper AwperMG
+	Skin = 4
+	VoicePitch = 86
+End
+
+Elite+Sniper Awper1MG
+	Skin = 4
+	VoicePitch = 86
+End
+
+
+//----------------------------------------
+
+Expert+RifleT Arnold
+	VoicePitch = 85
+End
+
+Expert+Rifle Brett
+	VoicePitch = 100
+End
+
+Expert+Punch Kurt
+	VoicePitch = 95
+End
+
+Expert+Sniper Kyle
+	Cost = 5
+	VoicePitch = 115
+End
+
+Expert+Shotgun Moe
+	VoicePitch = 87
+End
+
+Expert+Rifle Quade
+	VoicePitch = 91
+End
+
+Expert+Rifle Quintin
+	VoicePitch = 101
+End
+
+Expert Ringo
+	VoicePitch = 112
+End
+
+Expert+PunchT Rip
+	VoicePitch = 99
+End
+
+Expert+Rifle Zach
+	VoicePitch = 100
+End
+
+//----------------------------------------
+
+VeryHard+Power Cory
+	Skin = 1
+	VoicePitch = 110
+End
+
+VeryHard+Sniper Quinn
+	Skin = 3
+	VoicePitch = 93
+End
+
+VeryHard+Rifle Seth
+	Skin = 2
+	VoicePitch = 100
+End
+
+VeryHard+RifleT Vinny
+	Skin = 4
+	VoicePitch = 86
+End
+
+
+//----------------------------------------
+
+Hard+Rifle Brian
+	Skin = 1
+	VoicePitch = 100
+End
+
+Hard+Rifle Chad
+	Skin = 1
+	VoicePitch = 95
+End
+
+Hard+RifleT Chet
+	Skin = 2
+	VoicePitch = 90
+End
+
+Hard+Spray Gabe
+	Skin = 4
+	VoicePitch = 102
+End
+
+Hard+Shotgun Hank
+	Skin = 1
+	VoicePitch = 98
+End
+
+Hard+RifleT Ivan
+	Skin = 2
+	VoicePitch = 96
+End
+
+Hard+Punch Jim
+	Skin = 4
+	VoicePitch = 103
+End
+
+Hard+PunchT Joe
+	Skin = 1
+	VoicePitch = 105
+End
+
+Hard+Rifle John
+	Skin = 2
+	VoicePitch = 97
+End
+
+Hard+Rifle Tony
+	Skin = 4
+	VoicePitch = 84
+End
+
+Hard+PunchT Tyler
+	Skin = 1
+	VoicePitch = 90
+End
+
+Hard+Rifle Victor
+	Skin = 2
+	VoicePitch = 98
+End
+
+Hard+Sniper Vladimir
+	Skin = 3
+	VoicePitch = 110
+End
+
+Hard+Spray Zane
+	Skin = 4
+	VoicePitch = 103
+End
+
+Hard+Rifle Zim
+	Skin = 2
+	VoicePitch = 110
+End
+
+//----------------------------------------
+
+Tough+Sniper Adrian
+	Skin = 3
+	VoicePitch = 120
+End
+
+Tough+Sniper Bank
+	Skin = 1
+	VoicePitch = 95
+End
+
+Tough+Rifle Brad
+	Skin = 1
+	VoicePitch = 100
+End
+
+Tough+Rifle Connor
+	Skin = 2
+	VoicePitch = 104
+End
+
+Tough+RifleT Dave
+	Skin = 4
+	VoicePitch = 98
+End
+
+Tough Dan
+	Skin = 1
+	VoicePitch = 100
+End
+
+Tough+Rifle Derek
+	Skin = 2
+	VoicePitch = 102
+End
+
+Tough+Shotgun Don
+	Skin = 4
+	VoicePitch = 95
+End
+
+Tough+Rifle Eric
+	Skin = 1
+	VoicePitch = 95
+End
+
+Tough+RifleT Erik
+	Skin = 2
+	VoicePitch = 110
+End
+
+Tough+Rifle Finn
+	Skin = 4
+	VoicePitch = 112
+End
+
+Tough Jeff
+	Skin = 1
+	VoicePitch = 90
+End
+
+Tough+Rifle Kevin
+	Skin = 2
+	VoicePitch = 115
+End
+
+Tough+RifleT Reed
+	Skin = 4
+	VoicePitch = 107
+End
+
+Tough+Rifle Rick
+	Skin = 2
+	VoicePitch = 102
+End
+
+Tough Ted
+	Skin = 1
+	VoicePitch = 98
+End
+
+Tough+Rifle Troy
+	Skin = 2
+	VoicePitch = 100
+End
+
+Tough+RifleT Wade
+	Skin = 4
+	VoicePitch = 95
+End
+
+Tough+Rifle Wayne
+	Skin = 1
+	VoicePitch = 86
+End
+
+Tough+RifleT Xander
+	Skin = 2
+	VoicePitch = 100
+End
+
+Tough+Rifle Xavier
+	Skin = 4
+	VoicePitch = 95
+End
+
+//----------------------------------------
+
+Normal+Rifle Adam
+	Skin = 1
+	VoicePitch = 105
+End
+
+Normal+PunchT Andy
+	Skin = 2
+	VoicePitch = 90
+End
+
+Normal Chris
+	Skin = 3
+	VoicePitch = 100
+End
+
+Normal Colin
+	Skin = 4
+	VoicePitch = 107
+End
+
+Normal Doug
+	Skin = 2
+	VoicePitch = 110
+End
+
+Normal+Sniper Duffy
+	Skin = 2
+	VoicePitch = 110
+End
+
+Normal Gary
+	Skin = 3
+	VoicePitch = 95
+End
+
+Normal Grant
+	Skin = 4
+	VoicePitch = 112
+End
+
+Normal Greg
+	Skin = 1
+	VoicePitch = 111
+End
+
+Normal+Sniper Ian
+	Skin = 3
+	VoicePitch = 115
+End
+
+Normal Jon
+	Skin = 1
+	VoicePitch = 96
+End
+
+Normal Keith
+	Skin = 2
+	VoicePitch = 98
+End
+
+Normal Mark
+	Skin = 4
+	VoicePitch = 110
+End
+
+Normal Matt
+	Skin = 1
+	VoicePitch = 95
+End
+
+Normal+RifleT Mike
+	Skin = 2
+	VoicePitch = 100
+End
+
+Normal Nate
+	Skin = 4
+	VoicePitch = 99
+End
+
+Normal Paul
+	Skin = 3
+	VoicePitch = 98
+End
+
+Normal Scott
+	Skin = 1
+	VoicePitch = 105
+End
+
+Normal Steve
+	Skin = 2
+	VoicePitch = 115
+End
+
+Normal Tom
+	Skin = 3
+	VoicePitch = 110
+End
+
+Normal Yahn
+	Skin = 4
+	VoicePitch = 92
+End
+
+//----------------------------------------
+
+Fair Alfred
+	VoicePitch = 110
+End
+
+Fair Bill
+	VoicePitch = 100
+End
+
+Fair Brandon
+	VoicePitch = 99
+End
+
+Fair+Spray Calvin
+	VoicePitch = 120
+End
+
+Fair Dean
+	VoicePitch = 111
+End
+
+Fair Dustin
+	VoicePitch = 98
+End
+
+Fair Harold
+	VoicePitch = 90
+End
+
+Fair Henry
+	VoicePitch = 120
+End
+
+Fair Irving
+	VoicePitch = 118
+End
+
+Fair Jason
+	VoicePitch = 116
+End
+
+Fair+Spray Jenssen
+	VoicePitch = 112
+End
+
+Fair Josh
+	VoicePitch = 114
+End
+
+Fair Martin
+	VoicePitch = 110
+End
+
+Fair Nick
+	VoicePitch = 98
+End
+
+Fair Norm
+	VoicePitch = 92
+End
+
+Fair Orin
+	VoicePitch = 113
+End
+
+Fair Pat
+	VoicePitch = 114
+End
+
+Fair Perry
+	VoicePitch = 115
+End
+
+Fair Ron
+	VoicePitch = 100
+End
+
+Fair Shawn
+	VoicePitch = 102
+End
+
+Fair Tim
+	VoicePitch = 98
+End
+
+Fair Will
+	VoicePitch = 96
+End
+
+Fair Wyatt
+	VoicePitch = 94
+End
+
+//----------------------------------------
+
+Easy Albert
+	VoicePitch = 100
+End
+
+Easy Allen
+	VoicePitch = 110
+End
+
+Easy Bert
+	VoicePitch = 120
+End
+
+Easy Bob
+	VoicePitch = 99
+End
+
+Easy Cecil
+	VoicePitch = 120
+End
+
+Easy Clarence
+	VoicePitch = 125
+End
+
+Easy Elliot
+	VoicePitch = 110
+End
+
+Easy Elmer
+	VoicePitch = 100
+End
+
+Easy Ernie
+	VoicePitch = 112
+End
+
+Easy Eugene
+	VoicePitch = 121
+End
+
+Easy Fergus
+	VoicePitch = 99
+End
+
+Easy Ferris
+	VoicePitch = 119
+End
+
+Easy Frank
+	VoicePitch = 118
+End
+
+Easy Frasier
+	VoicePitch = 117
+End
+
+Easy Fred
+	VoicePitch = 116
+End
+
+Easy George
+	VoicePitch = 115
+End
+
+Easy Graham
+	VoicePitch = 114
+End
+
+Easy Harvey
+	VoicePitch = 112
+End
+
+Easy Irwin
+	VoicePitch = 111
+End
+
+Easy Larry
+	VoicePitch = 105
+End
+
+Easy Lester
+	VoicePitch = 110
+End
+
+Easy Marvin
+	VoicePitch = 109
+End
+
+Easy Neil
+	VoicePitch = 108
+End
+
+Easy Niles
+	VoicePitch = 122
+End
+
+Easy Oliver
+	VoicePitch = 120
+End
+
+Easy Opie
+	VoicePitch = 125
+End
+
+Easy Ryan
+	VoicePitch = 95
+End
+
+Easy Toby
+	VoicePitch = 92
+End
+
+Easy Ulric
+	VoicePitch = 100
+End
+
+Easy Ulysses
+	VoicePitch = 102
+End
+
+Easy Uri
+	VoicePitch = 104
+End
+
+Easy Waldo
+	VoicePitch = 108
+End
+
+Easy Wally
+	VoicePitch = 95
+End
+
+Easy Walt
+	VoicePitch = 100
+End
+
+Easy Wesley
+	VoicePitch = 120
+End
+
+Easy Yanni
+	VoicePitch = 112
+End
+
+Easy Yogi
+	VoicePitch = 99
+End
+
+Easy Yuri
+	VoicePitch = 110
+End
