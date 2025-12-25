@@ -1,0 +1,332 @@
+﻿[
+    {
+        "team_name":  "3DMAX",
+        "file":  "BOT_3DMAX",
+        "players":  [
+                        "bodyy",
+                        "Maka",
+                        "Lucky",
+                        "Ex3rcice",
+                        "Graviti"
+                    ]
+    },
+    {
+        "team_name":  "9INE",
+        "file":  "BOT_9INE",
+        "players":  [
+                        "raalz",
+                        "faveN",
+                        "kraghen",
+                        "MoDo",
+                        "cej0t"
+                    ]
+    },
+    {
+        "team_name":  "Astralis",
+        "file":  "BOT_Astralis",
+        "players":  [
+                        "device",
+                        "Magisk",
+                        "HooXi",
+                        "jabbi",
+                        "Staehr"
+                    ]
+    },
+    {
+        "team_name":  "Aurora",
+        "file":  "BOT_Aurora",
+        "players":  [
+                        "MAJ3R",
+                        "XANTARES",
+                        "woxic",
+                        "Wicadia",
+                        "jottAAA"
+                    ]
+    },
+    {
+        "team_name":  "B8",
+        "file":  "BOT_B8",
+        "players":  [
+                        "headtr1ck",
+                        "alex666",
+                        "npl",
+                        "kensizor",
+                        "esenthial"
+                    ]
+    },
+    {
+        "team_name":  "Falcons",
+        "file":  "BOT_Falcons",
+        "players":  [
+                        "NiKo",
+                        "TeSeS",
+                        "m0NESY",
+                        "kyxsan",
+                        "kyousuke"
+                    ]
+    },
+    {
+        "team_name":  "FaZe",
+        "file":  "BOT_FaZe",
+        "players":  [
+                        "karrigan",
+                        "frozen",
+                        "Twistzz",
+                        "broky",
+                        "jcobbb"
+                    ]
+    },
+    {
+        "team_name":  "fnatic",
+        "file":  "BOT_fnatic",
+        "players":  [
+                        "KRIMZ",
+                        "blameF",
+                        "fear",
+                        "jambo",
+                        "jackasmo"
+                    ]
+    },
+    {
+        "team_name":  "FURIA",
+        "file":  "BOT_FURIA",
+        "players":  [
+                        "FalleN",
+                        "yuurih",
+                        "YEKINDAR",
+                        "KSCERATO",
+                        "molodoy"
+                    ]
+    },
+    {
+        "team_name":  "G2",
+        "file":  "BOT_G2",
+        "players":  [
+                        "huNter-",
+                        "malbsMd",
+                        "SunPayus",
+                        "HeavyGod",
+                        "MATYS"
+                    ]
+    },
+    {
+        "team_name":  "GamerLegion",
+        "file":  "BOT_GamerLegion",
+        "players":  [
+                        "REZ",
+                        "ztr",
+                        "Tauson",
+                        "PR",
+                        "hypex"
+                    ]
+    },
+    {
+        "team_name":  "Gentle Mates",
+        "file":  "BOT_GentleMates",
+        "players":  [
+                        "alex",
+                        "mopoz",
+                        "sausol",
+                        "dav1g",
+                        "MartinezSa"
+                    ]
+    },
+    {
+        "team_name":  "HEROIC",
+        "file":  "BOT_HEROIC",
+        "players":  [
+                        "xfl0ud",
+                        "LNZ",
+                        "nilo",
+                        "yxngstxr",
+                        "Alkaren"
+                    ]
+    },
+    {
+        "team_name":  "HOTU",
+        "file":  "BOT_HOTU",
+        "players":  [
+                        "n0rb3r7",
+                        "dukefissura",
+                        "mizu",
+                        "lampada",
+                        "frontales"
+                    ]
+    },
+    {
+        "team_name":  "Inner Circle",
+        "file":  "BOT_InnerCircle",
+        "players":  [
+                        "nifee",
+                        "Flierax",
+                        "onic",
+                        "Dawy",
+                        "cairne"
+                    ]
+    },
+    {
+        "team_name":  "Legacy",
+        "file":  "BOT_Legacy",
+        "players":  [
+                        "dumau",
+                        "latto",
+                        "n1ssim",
+                        "lux",
+                        "saadzin"
+                    ]
+    },
+    {
+        "team_name":  "Liquid",
+        "file":  "BOT_Liquid",
+        "players":  [
+                        "NAF",
+                        "EliGE",
+                        "NertZ",
+                        "siuhy",
+                        "ultimate"
+                    ]
+    },
+    {
+        "team_name":  "Lynn Vision",
+        "file":  "BOT_LynnVision",
+        "players":  [
+                        "Westmelon",
+                        "z4kr",
+                        "Starry",
+                        "EmiliaQAQ",
+                        "C4LLM3SU3"
+                    ]
+    },
+    {
+        "team_name":  "M80",
+        "file":  "BOT_M80",
+        "players":  [
+                        "slaxz-",
+                        "Swisher",
+                        "HexT",
+                        "s1n",
+                        "Lake"
+                    ]
+    },
+    {
+        "team_name":  "MOUZ",
+        "file":  "BOT_MOUZ",
+        "players":  [
+                        "Brollan",
+                        "torzsi",
+                        "Spinx",
+                        "Jimpphat",
+                        "xertioN"
+                    ]
+    },
+    {
+        "team_name":  "Natus Vincere",
+        "file":  "BOT_NatusVincere",
+        "players":  [
+                        "Aleksib",
+                        "iM",
+                        "b1t",
+                        "w0nderful",
+                        "makazze"
+                    ]
+    },
+    {
+        "team_name":  "Ninjas in Pyjamas",
+        "file":  "BOT_NinjasinPyjamas",
+        "players":  [
+                        "Snappi",
+                        "sjuush",
+                        "r1nkle",
+                        "ewjerkz",
+                        "xKacpersky"
+                    ]
+    },
+    {
+        "team_name":  "paiN",
+        "file":  "BOT_paiN",
+        "players":  [
+                        "dgt",
+                        "biguzera",
+                        "dav1deuS",
+                        "nqz",
+                        "snow"
+                    ]
+    },
+    {
+        "team_name":  "PARIVISION",
+        "file":  "BOT_PARIVISION",
+        "players":  [
+                        "Jame",
+                        "BELCHONOKK",
+                        "AW",
+                        "xiELO",
+                        "nota"
+                    ]
+    },
+    {
+        "team_name":  "Passion UA",
+        "file":  "BOT_PassionUA",
+        "players":  [
+                        "JT",
+                        "hallzerk",
+                        "Grim",
+                        "Kvem",
+                        "nicx"
+                    ]
+    },
+    {
+        "team_name":  "Spirit",
+        "file":  "BOT_Spirit",
+        "players":  [
+                        "chopper",
+                        "sh1ro",
+                        "tN1R",
+                        "donk",
+                        "zweih"
+                    ]
+    },
+    {
+        "team_name":  "The MongolZ",
+        "file":  "BOT_TheMongolZ",
+        "players":  [
+                        "bLitz",
+                        "Techno",
+                        "Senzu",
+                        "mzinho",
+                        "910"
+                    ]
+    },
+    {
+        "team_name":  "TYLOO",
+        "file":  "BOT_TYLOO",
+        "players":  [
+                        "Attacker",
+                        "JamYoung",
+                        "Jee",
+                        "Mercury",
+                        "Moseyuh"
+                    ]
+    },
+    {
+        "team_name":  "Virtus.pro",
+        "file":  "BOT_Virtuspro",
+        "players":  [
+                        "FL1T",
+                        "Perfecto",
+                        "fame",
+                        "ICY",
+                        "tO0RO"
+                    ]
+    },
+    {
+        "team_name":  "Vitality",
+        "file":  "BOT_Vitality",
+        "players":  [
+                        "apEX",
+                        "ropz",
+                        "ZywOo",
+                        "flameZ",
+                        "mezii"
+                    ]
+    }
+]
