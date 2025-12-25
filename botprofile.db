@@ -866,6 +866,11 @@ KennyS+KennyS ultimate
     VoicePitch = 86
 End
 
+Shroud+Shroud nocries
+    Skin = 2
+    VoicePitch = 86
+End
+
 KennyS+KennyS Jee
     Skin = 2
     VoicePitch = 86
